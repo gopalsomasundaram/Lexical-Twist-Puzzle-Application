@@ -1,7 +1,8 @@
 /**
- * Lexical Twist Puzzle UC 5 - Transform Word if Reverse Match
- * This program adds logic to transform the vowels of the first word into
- * '@' if the second word's reverse is equal to the first word
+ * Lexical Twist Puzzle UC 6 - combine words if not reverse
+ * This program adds logic to combine the first and second words given as input
+ * and count the number of vowels and consonants if the reverse of the second
+ * word is not equal to the first word (case-insenitive)
  * @author gopal
  */
 import java.util.Scanner;
@@ -33,19 +34,36 @@ public class LexicalTwistPuzzle {
                 return;
             }
         }
+
         //reversing second word using stringbuilder
         String reversedSecondWord = new StringBuilder(secondWord)
                 .reverse()
                 .toString();
+
         //check if first word and reversed second word are equal (case-insensitive)
         if(reversedSecondWord.equalsIgnoreCase(firstWord)){
             String reversedFirstWord = new StringBuilder(firstWord.toLowerCase())
                     .reverse()
                     .toString();
             //replacing vowels with '@'
-            String regex = "[aeiou]";
+            String regex = "[aeiouAEIOU]";
             firstWord = reversedFirstWord.replaceAll(regex,"@");
             System.out.println("Revered and transformed word:\n"+firstWord);
+        }else{
+            //combining and converting to uppercase
+            String combined = firstWord+secondWord;
+            combined = combined.toUpperCase();
+            int vowels = 0;
+            int consonants = 0;
+            //counting number of vowels and consonants
+            for(char c: combined.toCharArray()){
+                if("AEIOU".indexOf(c)!=-1){
+                    vowels++;
+                }else if(Character.isLetter(c)){
+                    consonants++;
+                }
+            }
+            System.out.println("Vowels: "+vowels+"\nConsonants: "+consonants);
         }
     }
 }

@@ -6,6 +6,9 @@
  * @author gopal
  */
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class LexicalTwistPuzzle {
     public static void main(String[] args){
         //creation of scanner object
@@ -39,7 +42,13 @@ public class LexicalTwistPuzzle {
                 .toString();
         //check if first word and reversed second word are equal (case-insensitive)
         if(reversedSecondWord.equalsIgnoreCase(firstWord)){
-            System.out.println("second is the reversed version of the first word (case-insensitive)");
+            String reversedFirstWord = new StringBuilder(firstWord.toLowerCase())
+                    .reverse()
+                    .toString();
+            //replacing vowels with '@'
+            String regex = "[aeiou]";
+            firstWord = reversedFirstWord.replaceAll(regex,"@");
+            System.out.println("Revered and transformed word:\n"+firstWord);
         }
     }
 }

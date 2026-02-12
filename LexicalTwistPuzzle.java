@@ -1,7 +1,8 @@
 /**
- * Lexical Twist Puzzle UC 3 - Validate Single Words constraint
- * This program improves on the previous use case by validating the input
- * given by the user
+ * Lexical Twist Puzzle UC 4 - Check Reverse Relationship
+ * This program adds logic to check whether the second word provided
+ * as input by the user is reverse of tge first word provided by the user
+ * (case-insensitive)
  * @author gopal
  */
 import java.util.Scanner;
@@ -31,6 +32,14 @@ public class LexicalTwistPuzzle {
                 System.out.println("First word is invalid\nExiting program.");
                 return;
             }
+        }
+        //reversing second word using stringbuilder
+        String reversedSecondWord = new StringBuilder(secondWord)
+                .reverse()
+                .toString();
+        //check if first word and reversed second word are equal (case-insensitive)
+        if(reversedSecondWord.equalsIgnoreCase(firstWord)){
+            System.out.println("second is the reversed version of the first word (case-insensitive)");
         }
     }
 }

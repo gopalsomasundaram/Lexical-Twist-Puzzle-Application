@@ -1,13 +1,10 @@
 /**
- * Lexical Twist Puzzle UC 4 - Check Reverse Relationship
- * This program adds logic to check whether the second word provided
- * as input by the user is reverse of tge first word provided by the user
- * (case-insensitive)
+ * Lexical Twist Puzzle UC 5 - Transform Word if Reverse Match
+ * This program adds logic to transform the vowels of the first word into
+ * '@' if the second word's reverse is equal to the first word
  * @author gopal
  */
 import java.util.Scanner;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class LexicalTwistPuzzle {
     public static void main(String[] args){
